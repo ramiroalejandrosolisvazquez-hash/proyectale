@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculadora Cocodrilo</title>
+        <link rel="stylesheet" href="{{ url_for('static',filename='css/syle.css')}}">
+    </head> 
+    <body>
+        <div class="contenedor">
+
+            <form action="{{ url_for('realizar_operacion') }}" method="post">
+                <h1>Calculadora Cocodrilo</h1>
+
+                <label>Ingresa un primer valor:</label>
+                <input type="number" name="value1">
+
+                <label>Ingresa un segundo valor</label>
+                <input type="number" name="value2">
+
+                <button type="submit" class="boton-formulario">Enviar</button>
+            </form>
+
+            {% if resultado is not none %}
+                <p>El resultado es {{ resultado }}</p>
+            {% endif %}
+
+        </div>
+    </body>
+
+</html>
